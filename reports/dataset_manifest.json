@@ -1,0 +1,80 @@
+{
+  "dataset": "bank-marketing (OpenML 1461)",
+  "total_rows": 45211,
+  "dropped_columns": [
+    "duration",
+    "month"
+  ],
+  "drift_type": "real_temporal_campaign_regime_shift (no synthetic label modification)",
+  "baseline_months": [
+    "may",
+    "jun",
+    "jul",
+    "aug"
+  ],
+  "shifted_months": [
+    "sep",
+    "oct",
+    "nov",
+    "dec",
+    "feb",
+    "mar",
+    "apr",
+    "jan"
+  ],
+  "overall_positive_rate": 0.11698,
+  "splits": {
+    "train_ref": {
+      "rows": 4500,
+      "positive_rate": 0.09089,
+      "mean_age": 40.86,
+      "mean_balance": 1221.9,
+      "mean_campaign": 3.09,
+      "mean_pdays": 27.18,
+      "mean_previous": 0.34
+    },
+    "current_clean": {
+      "rows": 1500,
+      "positive_rate": 0.086,
+      "mean_age": 40.82,
+      "mean_balance": 1244.34,
+      "mean_campaign": 3.07,
+      "mean_pdays": 33.94,
+      "mean_previous": 0.43
+    },
+    "current_drifted": {
+      "rows": 4500,
+      "positive_rate": 0.19156,
+      "mean_age": 41.88,
+      "mean_balance": 1815.09,
+      "mean_campaign": 1.98,
+      "mean_pdays": 71.2,
+      "mean_previous": 1.12
+    },
+    "ab_test": {
+      "rows": 2000,
+      "positive_rate": 0.187,
+      "mean_age": 41.11,
+      "mean_balance": 1872.85,
+      "mean_campaign": 1.98,
+      "mean_pdays": 69.55,
+      "mean_previous": 1.05
+    }
+  },
+  "feature_columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ]
+}

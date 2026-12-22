@@ -1,0 +1,104 @@
+{
+  "model_name": "bank_marketing_deposit_clf",
+  "aliases": {
+    "archived": "1",
+    "production": "2"
+  },
+  "versions": [
+    {
+      "name": "bank_marketing_deposit_clf",
+      "version": "1",
+      "run_id": "f0b05dcbd0724c728ea7d9268ac3de8e",
+      "current_stage": "Archived",
+      "status": "READY",
+      "description": "Baseline Production Model A (LogisticRegression trained on early May-Aug wave).",
+      "tags": {
+        "model_role": "A_baseline",
+        "algorithm": "LogisticRegression",
+        "drifted_f1": "0.31107",
+        "drifted_roc_auc": "0.67862",
+        "lifecycle_stage": "Archived",
+        "replaced_by_version": "2"
+      },
+      "run_metrics": {
+        "ref_val_accuracy": 0.91733,
+        "ref_val_precision": 0.68,
+        "ref_val_recall": 0.16667,
+        "ref_val_f1": 0.26772,
+        "ref_val_roc_auc": 0.71878,
+        "drifted_accuracy": 0.82578,
+        "drifted_precision": 0.6413,
+        "drifted_recall": 0.20534,
+        "drifted_f1": 0.31107,
+        "drifted_roc_auc": 0.67862
+      },
+      "run_params": {
+        "model_family": "LogisticRegression",
+        "role": "baseline_production_A",
+        "train_regime": "early_wave_may_aug",
+        "train_rows": "3375",
+        "C": "1.0",
+        "class_weight": "None",
+        "leakage_dropped": "duration"
+      }
+    },
+    {
+      "name": "bank_marketing_deposit_clf",
+      "version": "2",
+      "run_id": "72fe81dfbefe4363972698c02fae046a",
+      "current_stage": "Production",
+      "status": "READY",
+      "description": "PyCaret AutoML candidate Model B (LGBMClassifier). Holdout F1=0.4057 vs Production F1=0.2740.",
+      "tags": {
+        "model_role": "B_candidate",
+        "algorithm": "LGBMClassifier",
+        "holdout_f1": "0.40569",
+        "holdout_roc_auc": "0.72815",
+        "staging_gate_passed": "True",
+        "lifecycle_stage": "Production",
+        "ab_test_status": "PROMOTED",
+        "ab_p_value": "0.008"
+      },
+      "run_metrics": {
+        "holdout_accuracy": 0.81444,
+        "holdout_precision": 0.52294,
+        "holdout_recall": 0.3314,
+        "holdout_f1": 0.40569,
+        "holdout_roc_auc": 0.72815,
+        "prod_holdout_f1": 0.27397,
+        "f1_gain_vs_prod": 0.13172
+      },
+      "run_params": {
+        "model_family": "LGBMClassifier",
+        "role": "candidate_staging_B",
+        "train_regime": "shifted_wave_pycaret_automl",
+        "train_rows": "3600",
+        "cv_folds": "5",
+        "sort_metric": "F1",
+        "models_compared": "8",
+        "pycaret_version": "3.3.2",
+        "est_boosting_type": "gbdt",
+        "est_class_weight": "None",
+        "est_colsample_bytree": "1.0",
+        "est_importance_type": "split",
+        "est_learning_rate": "0.5",
+        "est_max_depth": "-1",
+        "est_min_child_samples": "100",
+        "est_min_child_weight": "0.001",
+        "est_min_split_gain": "0.3",
+        "est_n_jobs": "-1",
+        "est_num_leaves": "10",
+        "est_objective": "None",
+        "est_random_state": "42",
+        "est_reg_alpha": "0.1",
+        "est_reg_lambda": "0.05",
+        "est_subsample": "1.0",
+        "est_subsample_for_bin": "200000",
+        "est_subsample_freq": "0",
+        "est_feature_fraction": "1.0",
+        "est_bagging_freq": "3",
+        "est_bagging_fraction": "0.8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "model_name": "bank_marketing_deposit_clf",
+  "aliases": {
+    "production": "1"
+  },
+  "versions": [
+    {
+      "name": "bank_marketing_deposit_clf",
+      "version": "1",
+      "run_id": "f0b05dcbd0724c728ea7d9268ac3de8e",
+      "current_stage": "Production",
+      "status": "READY",
+      "description": "Baseline Production Model A (LogisticRegression trained on early May-Aug wave).",
+      "tags": {
+        "model_role": "A_baseline",
+        "algorithm": "LogisticRegression",
+        "drifted_f1": "0.31107",
+        "drifted_roc_auc": "0.67862",
+        "lifecycle_stage": "Production"
+      },
+      "run_metrics": {
+        "ref_val_accuracy": 0.91733,
+        "ref_val_precision": 0.68,
+        "ref_val_recall": 0.16667,
+        "ref_val_f1": 0.26772,
+        "ref_val_roc_auc": 0.71878,
+        "drifted_accuracy": 0.82578,
+        "drifted_precision": 0.6413,
+        "drifted_recall": 0.20534,
+        "drifted_f1": 0.31107,
+        "drifted_roc_auc": 0.67862
+      },
+      "run_params": {
+        "model_family": "LogisticRegression",
+        "role": "baseline_production_A",
+        "train_regime": "early_wave_may_aug",
+        "train_rows": "3375",
+        "C": "1.0",
+        "class_weight": "None",
+        "leakage_dropped": "duration"
+      }
+    }
+  ]
+}

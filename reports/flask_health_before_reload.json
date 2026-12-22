@@ -1,0 +1,21 @@
+{
+    "logged_requests": 2000,
+    "mlflow_tracking_uri": "http://127.0.0.1:5050",
+    "model_name": "bank_marketing_deposit_clf",
+    "routing_mode": "mod2",
+    "status": "ok",
+    "traffic_a": 0.5,
+    "traffic_b": 0.5,
+    "variants": {
+        "A": {
+            "alias": "@production",
+            "stage": "Production",
+            "version": "1"
+        },
+        "B": {
+            "alias": "@staging",
+            "stage": "Staging",
+            "version": "2"
+        }
+    }
+}

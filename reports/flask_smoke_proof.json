@@ -1,0 +1,147 @@
+{
+  "router_url": "http://127.0.0.1:5005",
+  "initial_health": {
+    "logged_requests": 0,
+    "mlflow_tracking_uri": "http://127.0.0.1:5050",
+    "model_name": "bank_marketing_deposit_clf",
+    "routing_mode": "weighted",
+    "status": "ok",
+    "traffic_a": 0.7,
+    "traffic_b": 0.3,
+    "variants": {
+      "A": {
+        "alias": "@production",
+        "stage": "Production",
+        "version": "1"
+      },
+      "B": {
+        "alias": "@staging",
+        "stage": "Staging",
+        "version": "2"
+      }
+    }
+  },
+  "phase1_config": {
+    "routing_mode": "weighted",
+    "status": "updated",
+    "traffic_a": 0.7,
+    "traffic_b": 0.3
+  },
+  "phase1_requests": 1000,
+  "phase1_elapsed_sec": 24.42,
+  "phase2_config": {
+    "routing_mode": "mod2",
+    "status": "updated",
+    "traffic_a": 0.5,
+    "traffic_b": 0.5
+  },
+  "phase2_requests": 1000,
+  "phase2_elapsed_sec": 31.27,
+  "sample_responses": [
+    {
+      "latency_ms": 48.146,
+      "model_name": "bank_marketing_deposit_clf",
+      "model_version": "2",
+      "phase": "phase1_70_30_canary",
+      "prediction": 0,
+      "proba": 0.254952,
+      "request_id": "a7b5d500-8be0-41ec-adf7-62734f2eea80",
+      "stage": "Staging",
+      "user_id": 100000,
+      "variant": "B"
+    },
+    {
+      "latency_ms": 8.786,
+      "model_name": "bank_marketing_deposit_clf",
+      "model_version": "1",
+      "phase": "phase1_70_30_canary",
+      "prediction": 0,
+      "proba": 0.175556,
+      "request_id": "9ee500c1-8e39-48f1-aafa-b838fd5a10f4",
+      "stage": "Production",
+      "user_id": 100001,
+      "variant": "A"
+    },
+    {
+      "latency_ms": 38.08,
+      "model_name": "bank_marketing_deposit_clf",
+      "model_version": "2",
+      "phase": "phase1_70_30_canary",
+      "prediction": 0,
+      "proba": 0.116803,
+      "request_id": "ad6a88db-2e43-40dc-87bc-8654efdd7f85",
+      "stage": "Staging",
+      "user_id": 100002,
+      "variant": "B"
+    },
+    {
+      "latency_ms": 5.326,
+      "model_name": "bank_marketing_deposit_clf",
+      "model_version": "1",
+      "phase": "phase2_50_50_mod2",
+      "prediction": 0,
+      "proba": 0.125194,
+      "request_id": "b25490ff-d74e-454d-90b1-7450018efd14",
+      "stage": "Production",
+      "user_id": 101000,
+      "variant": "A"
+    },
+    {
+      "latency_ms": 46.902,
+      "model_name": "bank_marketing_deposit_clf",
+      "model_version": "2",
+      "phase": "phase2_50_50_mod2",
+      "prediction": 0,
+      "proba": 0.201899,
+      "request_id": "b3572ff7-4fb9-44d5-98c7-48339abc3980",
+      "stage": "Staging",
+      "user_id": 101001,
+      "variant": "B"
+    }
+  ],
+  "router_metrics": {
+    "breakdown": [
+      {
+        "avg_latency_ms": 6.443,
+        "avg_proba": 0.1701,
+        "count": 688,
+        "labeled_count": 688,
+        "model_version": "1",
+        "phase": "phase1_70_30_canary",
+        "pred_positive_rate": 0.0596,
+        "variant": "A"
+      },
+      {
+        "avg_latency_ms": 42.641,
+        "avg_proba": 0.2012,
+        "count": 312,
+        "labeled_count": 312,
+        "model_version": "2",
+        "phase": "phase1_70_30_canary",
+        "pred_positive_rate": 0.1442,
+        "variant": "B"
+      },
+      {
+        "avg_latency_ms": 6.577,
+        "avg_proba": 0.1562,
+        "count": 500,
+        "labeled_count": 500,
+        "model_version": "1",
+        "phase": "phase2_50_50_mod2",
+        "pred_positive_rate": 0.05,
+        "variant": "A"
+      },
+      {
+        "avg_latency_ms": 42.315,
+        "avg_proba": 0.1853,
+        "count": 500,
+        "labeled_count": 500,
+        "model_version": "2",
+        "phase": "phase2_50_50_mod2",
+        "pred_positive_rate": 0.114,
+        "variant": "B"
+      }
+    ],
+    "total_requests": 2000
+  }
+}

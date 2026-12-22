@@ -1,0 +1,187 @@
+{
+  "total_logged_requests": 2000,
+  "currency": "EUR",
+  "business_assumptions": {
+    "revenue_per_deposit": 120.0,
+    "contact_cost": 15.0,
+    "decision_threshold": 0.5
+  },
+  "phase_traffic_summary": {
+    "phase1_70_30_canary": {
+      "total": 1000,
+      "count_a": 688,
+      "count_b": 312,
+      "share_a_pct": 68.8,
+      "share_b_pct": 31.2,
+      "avg_latency_a_ms": 6.443,
+      "avg_latency_b_ms": 42.641
+    },
+    "phase2_50_50_mod2": {
+      "total": 1000,
+      "count_a": 500,
+      "count_b": 500,
+      "share_a_pct": 50.0,
+      "share_b_pct": 50.0,
+      "avg_latency_a_ms": 6.577,
+      "avg_latency_b_ms": 42.315
+    }
+  },
+  "variant_A_production": {
+    "n_requests": 1188,
+    "model_version": "1",
+    "stage": "Production",
+    "ml_metrics": {
+      "accuracy": 0.82744,
+      "accuracy_ci95": [
+        0.80491,
+        0.84786
+      ],
+      "precision": 0.66667,
+      "recall": 0.19383,
+      "f1": 0.30034,
+      "roc_auc": 0.66305,
+      "confusion_matrix": {
+        "tn": 939,
+        "fp": 22,
+        "fn": 183,
+        "tp": 44
+      }
+    },
+    "latency_ms": {
+      "mean": 6.5,
+      "p50": 5.649,
+      "p95": 10.886
+    },
+    "business_metrics": {
+      "contacted_users": 66,
+      "contact_rate_pct": 5.56,
+      "deposits_captured_tp": 44,
+      "missed_deposits_fn": 183,
+      "wasted_contacts_fp": 22,
+      "conversion_rate_contacted_pct": 66.67,
+      "engagement_capture_rate_pct": 19.38,
+      "gross_revenue": 5280.0,
+      "campaign_cost": 990.0,
+      "net_revenue": 4290.0,
+      "net_revenue_per_1000": 3611.11,
+      "roi": 4.333
+    }
+  },
+  "variant_B_staging": {
+    "n_requests": 812,
+    "model_version": "2",
+    "stage": "Staging",
+    "ml_metrics": {
+      "accuracy": 0.83128,
+      "accuracy_ci95": [
+        0.80398,
+        0.85547
+      ],
+      "precision": 0.54902,
+      "recall": 0.38095,
+      "f1": 0.4498,
+      "roc_auc": 0.74877,
+      "confusion_matrix": {
+        "tn": 619,
+        "fp": 46,
+        "fn": 91,
+        "tp": 56
+      }
+    },
+    "latency_ms": {
+      "mean": 42.441,
+      "p50": 40.028,
+      "p95": 58.79
+    },
+    "business_metrics": {
+      "contacted_users": 102,
+      "contact_rate_pct": 12.56,
+      "deposits_captured_tp": 56,
+      "missed_deposits_fn": 91,
+      "wasted_contacts_fp": 46,
+      "conversion_rate_contacted_pct": 54.9,
+      "engagement_capture_rate_pct": 38.1,
+      "gross_revenue": 6720.0,
+      "campaign_cost": 1530.0,
+      "net_revenue": 5190.0,
+      "net_revenue_per_1000": 6391.63,
+      "roi": 3.392
+    }
+  },
+  "deltas_B_minus_A": {
+    "accuracy": 0.00384,
+    "precision": -0.11765,
+    "recall": 0.18712,
+    "f1": 0.14946,
+    "roc_auc": 0.08572,
+    "net_revenue_per_1000": 2780.52,
+    "conversion_rate_pp": -11.77,
+    "engagement_rate_pp": 18.72
+  },
+  "statistical_tests": {
+    "ttest_net_revenue_per_user": {
+      "t_stat": 2.4976,
+      "p_value": 0.01261925262387379,
+      "mean_a": 3.6111,
+      "mean_b": 6.3916,
+      "significant_005": true
+    },
+    "ttest_positive_class_proba": {
+      "t_stat": 4.4106,
+      "p_value": 1.545177566410114e-05,
+      "significant_005": true
+    },
+    "ttest_latency_ms": {
+      "t_stat": 97.3992,
+      "p_value": 0.0,
+      "significant_005": true
+    },
+    "chi2_accuracy": {
+      "chi2_stat": 0.0267,
+      "p_value": 0.8701211046295375,
+      "significant_005": false
+    },
+    "chi2_captured_deposits": {
+      "chi2_stat": 9.6903,
+      "p_value": 0.0018524502423293418,
+      "significant_005": true
+    },
+    "ztest_accuracy": {
+      "z_stat": 0.224,
+      "p_value": 0.8227788110061844,
+      "significant_005": false
+    },
+    "ztest_recall": {
+      "z_stat": 3.9935,
+      "p_value": 6.51098041800372e-05,
+      "significant_005": true
+    },
+    "bootstrap_f1_diff": {
+      "diff_b_minus_a": 0.1488,
+      "ci95_low": 0.03603,
+      "ci95_high": 0.25169,
+      "p_value_bootstrap": 0.008
+    },
+    "bootstrap_roc_auc_diff": {
+      "diff_b_minus_a": 0.08582,
+      "ci95_low": 0.02176,
+      "ci95_high": 0.14818,
+      "p_value_bootstrap": 0.006
+    }
+  },
+  "decision": {
+    "verdict": "GO_PROMOTE_TO_PRODUCTION",
+    "go": true,
+    "criteria": [
+      "Sample size >= 200/variant: True (A=1188, B=812)",
+      "ML improvement (F1 & ROC-AUC): True (dF1=+0.1495, dAUC=+0.0857)",
+      "Statistical significance (alpha=0.05): True (p_boot_F1=0.00800, p_z_recall=0.00007, p_ttest_rev=0.01262)",
+      "Business gain (net revenue/1k): True (+2780.52 EUR/1000)"
+    ]
+  },
+  "mlflow_promotion": {
+    "promoted_version": "2",
+    "archived_previous_version": "1",
+    "status": "PROMOTED"
+  }
+}

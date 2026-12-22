@@ -1,0 +1,29 @@
+# Python
+.venv/
+.venv-airflow/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Env and secrets
+.env
+
+# Generated runtime data, models, logs, MLflow, Airflow
+data/
+models/
+logs/
+mlruns/
+mlartifacts/
+mlflow.db
+airflow_home/
+catboost_info/
+*.log
+!reports/airflow_dag_test_*.log
+*.sqlite
+*.db
+
+# Slide previews and temp files
+reports/slide_previews/
+.DS_Store

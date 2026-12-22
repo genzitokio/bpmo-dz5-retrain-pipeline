@@ -1,0 +1,247 @@
+/opt/airflow/project/.venv-airflow/lib/python3.11/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-22T15:28:04.732+0300] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/project/dags
+[2026-12-22T15:28:04.786+0300] {dag.py:4435} INFO - dagrun id: drift_retrain_dag
+[2026-12-22T15:28:04.817+0300] {dag.py:4451} INFO - created dagrun <DagRun drift_retrain_dag @ 2026-12-22 00:00:00+00:00: manual__2026-12-22T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-22T15:28:04.836+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate_input_data map_index=-1
+[2026-12-22T15:28:04.837+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: drift_retrain_dag.validate_input_data manual__2026-12-22T00:00:00+00:00 [scheduled]>
+[2026-12-22 15:28:04,883] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='validate_input_data' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:28:04.883+0300] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='validate_input_data' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:28:04.885+0300] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-22 15:28:04,894] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-22T15:28:04.894+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-22 15:28:04,895] {subprocess.py:88} INFO - Running command: ['/usr/sbin/bash', '-c', 'cd /opt/airflow/project && /opt/airflow/project/.venv/bin/python -c "from src.data import prepare_datasets; m = prepare_datasets(force=False); print(\'Dataset ready:\', m[\'dataset\'], m[\'total_rows\'])"']
+[2026-12-22T15:28:04.895+0300] {subprocess.py:88} INFO - Running command: ['/usr/sbin/bash', '-c', 'cd /opt/airflow/project && /opt/airflow/project/.venv/bin/python -c "from src.data import prepare_datasets; m = prepare_datasets(force=False); print(\'Dataset ready:\', m[\'dataset\'], m[\'total_rows\'])"']
+[2026-12-22 15:28:04,906] {subprocess.py:99} INFO - Output:
+[2026-12-22T15:28:04.906+0300] {subprocess.py:99} INFO - Output:
+[2026-12-22 15:28:05,748] {subprocess.py:106} INFO - Dataset ready: bank-marketing (OpenML 1461) 45211
+[2026-12-22T15:28:05.748+0300] {subprocess.py:106} INFO - Dataset ready: bank-marketing (OpenML 1461) 45211
+[2026-12-22 15:28:05,916] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-22T15:28:05.916+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-22T15:28:05.935+0300] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-22T15:28:05.935+0300] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=drift_retrain_dag, task_id=validate_input_data, run_id=manual__2026-12-22T00:00:00+00:00, execution_date=20261222T000000, start_date=, end_date=20261222T122805
+[2026-12-22T15:28:05.948+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=validate_input_data map_index=-1
+[2026-12-22T15:28:05.967+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=detect_data_drift map_index=-1
+[2026-12-22T15:28:05.967+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: drift_retrain_dag.detect_data_drift manual__2026-12-22T00:00:00+00:00 [scheduled]>
+[2026-12-22 15:28:05,990] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='detect_data_drift' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:28:05.990+0300] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='detect_data_drift' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:28:05.991+0300] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-22 15:28:05,991] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-22T15:28:05.991+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-22 15:28:05,991] {subprocess.py:88} INFO - Running command: ['/usr/sbin/bash', '-c', 'cd /opt/airflow/project && /opt/airflow/project/.venv/bin/python -m src.drift --reference data/train_ref.csv --current data/current_drifted.csv --output reports/drift_drifted.json --label drifted']
+[2026-12-22T15:28:05.991+0300] {subprocess.py:88} INFO - Running command: ['/usr/sbin/bash', '-c', 'cd /opt/airflow/project && /opt/airflow/project/.venv/bin/python -m src.drift --reference data/train_ref.csv --current data/current_drifted.csv --output reports/drift_drifted.json --label drifted']
+[2026-12-22 15:28:05,999] {subprocess.py:99} INFO - Output:
+[2026-12-22T15:28:05.999+0300] {subprocess.py:99} INFO - Output:
+[2026-12-22 15:28:06,730] {subprocess.py:106} INFO - [DRIFT:drifted] drift_detected=True action=trigger_retraining max_psi=1.4552 drifted=['day', 'campaign', 'pdays', 'previous', 'contact', 'poutcome']
+[2026-12-22T15:28:06.730+0300] {subprocess.py:106} INFO - [DRIFT:drifted] drift_detected=True action=trigger_retraining max_psi=1.4552 drifted=['day', 'campaign', 'pdays', 'previous', 'contact', 'poutcome']
+[2026-12-22 15:28:06,832] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-22T15:28:06.832+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-22T15:28:06.846+0300] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-22T15:28:06.846+0300] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=drift_retrain_dag, task_id=detect_data_drift, run_id=manual__2026-12-22T00:00:00+00:00, execution_date=20261222T000000, start_date=, end_date=20261222T122806
+[2026-12-22T15:28:06.856+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=detect_data_drift map_index=-1
+[2026-12-22T15:28:06.867+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=branch_on_drift map_index=-1
+[2026-12-22T15:28:06.868+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: drift_retrain_dag.branch_on_drift manual__2026-12-22T00:00:00+00:00 [scheduled]>
+[2026-12-22 15:28:06,886] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='branch_on_drift' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:28:06.886+0300] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='branch_on_drift' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:28:06.886+0300] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-22 15:28:06,887] {baseoperator.py:423} WARNING - BranchPythonOperator.execute cannot be called outside TaskInstance!
+[2026-12-22T15:28:06.887+0300] {baseoperator.py:423} WARNING - BranchPythonOperator.execute cannot be called outside TaskInstance!
+[branch_on_drift] label=drifted max_psi=1.4552 drifted_features=['day', 'campaign', 'pdays', 'previous', 'contact', 'poutcome'] drift_detected=True
+[2026-12-22 15:28:06,887] {python.py:240} INFO - Done. Returned value was: run_pycaret_automl_and_register
+[2026-12-22T15:28:06.887+0300] {python.py:240} INFO - Done. Returned value was: run_pycaret_automl_and_register
+[2026-12-22 15:28:06,887] {branch.py:38} INFO - Branch into run_pycaret_automl_and_register
+[2026-12-22T15:28:06.887+0300] {branch.py:38} INFO - Branch into run_pycaret_automl_and_register
+[2026-12-22T15:28:06.888+0300] {skipmixin.py:233} INFO - Following branch {'run_pycaret_automl_and_register'}
+[2026-12-22T15:28:06.891+0300] {skipmixin.py:281} INFO - Skipping tasks [('skip_retraining', -1)]
+[2026-12-22T15:28:06.902+0300] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-22T15:28:06.902+0300] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=drift_retrain_dag, task_id=branch_on_drift, run_id=manual__2026-12-22T00:00:00+00:00, execution_date=20261222T000000, start_date=, end_date=20261222T122806
+[2026-12-22T15:28:06.910+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=branch_on_drift map_index=-1
+[2026-12-22T15:28:06.922+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=run_pycaret_automl_and_register map_index=-1
+[2026-12-22T15:28:06.923+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: drift_retrain_dag.run_pycaret_automl_and_register manual__2026-12-22T00:00:00+00:00 [scheduled]>
+[2026-12-22 15:28:06,969] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='run_pycaret_automl_and_register' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:28:06.969+0300] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='run_pycaret_automl_and_register' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:28:06.970+0300] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-22 15:28:06,970] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-22T15:28:06.970+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-22 15:28:06,971] {subprocess.py:88} INFO - Running command: ['/usr/sbin/bash', '-c', 'cd /opt/airflow/project && /opt/airflow/project/.venv/bin/python -c "from src.automl_retrain import run_automl_and_register; run_automl_and_register(current_data_path=\'data/current_drifted.csv\')"']
+[2026-12-22T15:28:06.971+0300] {subprocess.py:88} INFO - Running command: ['/usr/sbin/bash', '-c', 'cd /opt/airflow/project && /opt/airflow/project/.venv/bin/python -c "from src.automl_retrain import run_automl_and_register; run_automl_and_register(current_data_path=\'data/current_drifted.csv\')"']
+[2026-12-22 15:28:06,979] {subprocess.py:99} INFO - Output:
+[2026-12-22T15:28:06.979+0300] {subprocess.py:99} INFO - Output:
+[2026-12-22 15:28:45,786] {subprocess.py:106} INFO - 2026/12/22 15:28:45 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:28:45.786+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:45 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:28:46,303] {subprocess.py:106} INFO - 2026/12/22 15:28:46 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:28:46.303+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:46 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:28:46,365] {subprocess.py:106} INFO - 2026/12/22 15:28:46 INFO mlflow.tracking._tracking_service.client: 🏃 View run Light Gradient Boosting Machine at: http://127.0.0.1:5050/#/experiments/1/runs/9dcbbd1cfc49445e8685cb4fa6dd9ae6.
+[2026-12-22T15:28:46.365+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:46 INFO mlflow.tracking._tracking_service.client: 🏃 View run Light Gradient Boosting Machine at: http://127.0.0.1:5050/#/experiments/1/runs/9dcbbd1cfc49445e8685cb4fa6dd9ae6.
+[2026-12-22 15:28:46,366] {subprocess.py:106} INFO - 2026/12/22 15:28:46 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:28:46.366+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:46 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:28:46,935] {subprocess.py:106} INFO - 2026/12/22 15:28:46 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:28:46.935+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:46 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:28:46,953] {subprocess.py:106} INFO - 2026/12/22 15:28:46 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:28:46.953+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:46 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:28:47,002] {subprocess.py:106} INFO - 2026/12/22 15:28:47 INFO mlflow.tracking._tracking_service.client: 🏃 View run Ada Boost Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/3784f85cf55a406e8092776b408498fb.
+[2026-12-22T15:28:47.002+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:47 INFO mlflow.tracking._tracking_service.client: 🏃 View run Ada Boost Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/3784f85cf55a406e8092776b408498fb.
+[2026-12-22 15:28:47,003] {subprocess.py:106} INFO - 2026/12/22 15:28:47 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:28:47.003+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:47 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:28:47,591] {subprocess.py:106} INFO - 2026/12/22 15:28:47 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:28:47.591+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:47 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:28:47,612] {subprocess.py:106} INFO - 2026/12/22 15:28:47 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:28:47.612+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:47 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:28:47,653] {subprocess.py:106} INFO - 2026/12/22 15:28:47 INFO mlflow.tracking._tracking_service.client: 🏃 View run Decision Tree Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/8cb81fe16f4940ad949ca7c5080fc51b.
+[2026-12-22T15:28:47.653+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:47 INFO mlflow.tracking._tracking_service.client: 🏃 View run Decision Tree Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/8cb81fe16f4940ad949ca7c5080fc51b.
+[2026-12-22 15:28:47,654] {subprocess.py:106} INFO - 2026/12/22 15:28:47 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:28:47.654+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:47 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:28:48,283] {subprocess.py:106} INFO - 2026/12/22 15:28:48 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:28:48.283+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:48 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:28:48,325] {subprocess.py:106} INFO - 2026/12/22 15:28:48 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:28:48.325+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:48 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:28:48,398] {subprocess.py:106} INFO - 2026/12/22 15:28:48 INFO mlflow.tracking._tracking_service.client: 🏃 View run Gradient Boosting Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/97dd703b3c4f4b8d8ae2643081a7caa4.
+[2026-12-22T15:28:48.398+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:48 INFO mlflow.tracking._tracking_service.client: 🏃 View run Gradient Boosting Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/97dd703b3c4f4b8d8ae2643081a7caa4.
+[2026-12-22 15:28:48,399] {subprocess.py:106} INFO - 2026/12/22 15:28:48 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:28:48.399+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:48 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:28:48,983] {subprocess.py:106} INFO - 2026/12/22 15:28:48 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:28:48.983+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:48 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:28:49,004] {subprocess.py:106} INFO - 2026/12/22 15:28:49 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:28:49.004+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:49 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:28:49,045] {subprocess.py:106} INFO - 2026/12/22 15:28:49 INFO mlflow.tracking._tracking_service.client: 🏃 View run Extreme Gradient Boosting at: http://127.0.0.1:5050/#/experiments/1/runs/e2d8035e0a634355a8cf420c76d612fb.
+[2026-12-22T15:28:49.045+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:49 INFO mlflow.tracking._tracking_service.client: 🏃 View run Extreme Gradient Boosting at: http://127.0.0.1:5050/#/experiments/1/runs/e2d8035e0a634355a8cf420c76d612fb.
+[2026-12-22 15:28:49,045] {subprocess.py:106} INFO - 2026/12/22 15:28:49 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:28:49.045+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:49 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:28:49,560] {subprocess.py:106} INFO - 2026/12/22 15:28:49 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:28:49.560+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:49 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:28:49,580] {subprocess.py:106} INFO - 2026/12/22 15:28:49 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:28:49.580+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:49 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:28:49,635] {subprocess.py:106} INFO - 2026/12/22 15:28:49 INFO mlflow.tracking._tracking_service.client: 🏃 View run Random Forest Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/55f0f09051744fffa4b46128d9020cd8.
+[2026-12-22T15:28:49.635+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:49 INFO mlflow.tracking._tracking_service.client: 🏃 View run Random Forest Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/55f0f09051744fffa4b46128d9020cd8.
+[2026-12-22 15:28:49,636] {subprocess.py:106} INFO - 2026/12/22 15:28:49 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:28:49.636+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:49 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:28:50,181] {subprocess.py:106} INFO - 2026/12/22 15:28:50 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:28:50.181+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:50 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:28:50,202] {subprocess.py:106} INFO - 2026/12/22 15:28:50 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:28:50.202+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:50 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:28:50,251] {subprocess.py:106} INFO - 2026/12/22 15:28:50 INFO mlflow.tracking._tracking_service.client: 🏃 View run Logistic Regression at: http://127.0.0.1:5050/#/experiments/1/runs/618c3e76d7304e0487ea367b45ca4589.
+[2026-12-22T15:28:50.251+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:50 INFO mlflow.tracking._tracking_service.client: 🏃 View run Logistic Regression at: http://127.0.0.1:5050/#/experiments/1/runs/618c3e76d7304e0487ea367b45ca4589.
+[2026-12-22 15:28:50,252] {subprocess.py:106} INFO - 2026/12/22 15:28:50 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:28:50.252+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:50 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:28:50,887] {subprocess.py:106} INFO - 2026/12/22 15:28:50 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:28:50.887+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:50 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:28:50,913] {subprocess.py:106} INFO - 2026/12/22 15:28:50 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:28:50.913+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:50 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:28:50,982] {subprocess.py:106} INFO - 2026/12/22 15:28:50 INFO mlflow.tracking._tracking_service.client: 🏃 View run Extra Trees Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/3ad26238ef4a4eb199cf6be66e2b7458.
+[2026-12-22T15:28:50.982+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:50 INFO mlflow.tracking._tracking_service.client: 🏃 View run Extra Trees Classifier at: http://127.0.0.1:5050/#/experiments/1/runs/3ad26238ef4a4eb199cf6be66e2b7458.
+[2026-12-22 15:28:50,983] {subprocess.py:106} INFO - 2026/12/22 15:28:50 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:28:50.983+0300] {subprocess.py:106} INFO - 2026/12/22 15:28:50 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:29:09,457] {subprocess.py:106} INFO - 2026/12/22 15:29:09 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:29:09.457+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:09 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:29:09,468] {subprocess.py:106} INFO - 2026/12/22 15:29:09 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:29:09.468+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:09 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:29:09,492] {subprocess.py:106} INFO - 2026/12/22 15:29:09 INFO mlflow.tracking._tracking_service.client: 🏃 View run Light Gradient Boosting Machine at: http://127.0.0.1:5050/#/experiments/1/runs/438f2370aea64e958665fb6413b2ad8a.
+[2026-12-22T15:29:09.492+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:09 INFO mlflow.tracking._tracking_service.client: 🏃 View run Light Gradient Boosting Machine at: http://127.0.0.1:5050/#/experiments/1/runs/438f2370aea64e958665fb6413b2ad8a.
+[2026-12-22 15:29:09,492] {subprocess.py:106} INFO - 2026/12/22 15:29:09 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:29:09.492+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:09 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:29:10,723] {subprocess.py:106} INFO - 2026/12/22 15:29:10 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:29:10.723+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:10 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:29:10,733] {subprocess.py:106} INFO - 2026/12/22 15:29:10 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22T15:29:10.733+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:10 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-22 15:29:10,761] {subprocess.py:106} INFO - 2026/12/22 15:29:10 INFO mlflow.tracking._tracking_service.client: 🏃 View run Light Gradient Boosting Machine at: http://127.0.0.1:5050/#/experiments/1/runs/8a0ce15586bd4e89bdf0cf82017b7e26.
+[2026-12-22T15:29:10.761+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:10 INFO mlflow.tracking._tracking_service.client: 🏃 View run Light Gradient Boosting Machine at: http://127.0.0.1:5050/#/experiments/1/runs/8a0ce15586bd4e89bdf0cf82017b7e26.
+[2026-12-22 15:29:10,762] {subprocess.py:106} INFO - 2026/12/22 15:29:10 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:29:10.762+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:10 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:29:11,270] {subprocess.py:106} INFO - 2026/12/22 15:29:11 INFO mlflow.tracking._tracking_service.client: 🏃 View run Session Initialized ff4f at: http://127.0.0.1:5050/#/experiments/1/runs/5472fd7ff8224823809b1cab631d1393.
+[2026-12-22T15:29:11.270+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:11 INFO mlflow.tracking._tracking_service.client: 🏃 View run Session Initialized ff4f at: http://127.0.0.1:5050/#/experiments/1/runs/5472fd7ff8224823809b1cab631d1393.
+[2026-12-22 15:29:11,271] {subprocess.py:106} INFO - 2026/12/22 15:29:11 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:29:11.271+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:11 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:29:15,595] {subprocess.py:106} INFO - 2026/12/22 15:29:15 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22T15:29:15.595+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:15 WARNING mlflow.utils.environment: Failed to resolve installed pip version. ``pip`` will be added to conda.yaml environment spec without a version specifier.
+[2026-12-22 15:29:15,708] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22T15:29:15.708+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22 15:29:15,709] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22T15:29:15.709+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22 15:29:15,709] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22T15:29:15.709+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22 15:29:15,709] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22T15:29:15.709+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22 15:29:15,710] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22T15:29:15.710+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22 15:29:15,710] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22T15:29:15.710+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22 15:29:15,710] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22T15:29:15.710+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22 15:29:15,711] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22T15:29:15.711+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22 15:29:15,711] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22T15:29:15.711+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22 15:29:15,711] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22T15:29:15.711+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22 15:29:15,712] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22T15:29:15.712+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22 15:29:15,712] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22T15:29:15.712+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22 15:29:15,712] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22T15:29:15.712+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22 15:29:15,712] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22T15:29:15.712+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22 15:29:15,713] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22T15:29:15.713+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22 15:29:15,713] {subprocess.py:106} INFO - 
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 14315.03it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 2573.98it/s] 
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 3113.81it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 3700.31it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 3688.92it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 3672.23it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 3797.22it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 3434.74it/s]
+[2026-12-22T15:29:15.713+0300] {subprocess.py:106} INFO - 
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 14315.03it/s]
+Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 2573.98it/s] 
+Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 3113.81it/s]
+Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 3700.31it/s]
+Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 3688.92it/s]
+Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 3672.23it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 3797.22it/s]
+Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 3434.74it/s]
+[2026-12-22 15:29:15,795] {subprocess.py:106} INFO - 2026/12/22 15:29:15 INFO mlflow.tracking._tracking_service.client: 🏃 View run candidate_staging_LGBMClassifier at: http://127.0.0.1:5050/#/experiments/1/runs/72fe81dfbefe4363972698c02fae046a.
+[2026-12-22T15:29:15.795+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:15 INFO mlflow.tracking._tracking_service.client: 🏃 View run candidate_staging_LGBMClassifier at: http://127.0.0.1:5050/#/experiments/1/runs/72fe81dfbefe4363972698c02fae046a.
+[2026-12-22 15:29:15,795] {subprocess.py:106} INFO - 2026/12/22 15:29:15 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22T15:29:15.795+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:15 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://127.0.0.1:5050/#/experiments/1.
+[2026-12-22 15:29:15,830] {subprocess.py:106} INFO - Registered model 'bank_marketing_deposit_clf' already exists. Creating a new version of this model...
+[2026-12-22T15:29:15.830+0300] {subprocess.py:106} INFO - Registered model 'bank_marketing_deposit_clf' already exists. Creating a new version of this model...
+[2026-12-22 15:29:15,863] {subprocess.py:106} INFO - 2026/12/22 15:29:15 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: bank_marketing_deposit_clf, version 2
+[2026-12-22T15:29:15.863+0300] {subprocess.py:106} INFO - 2026/12/22 15:29:15 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: bank_marketing_deposit_clf, version 2
+[2026-12-22 15:29:15,864] {subprocess.py:106} INFO - Created version '2' of model 'bank_marketing_deposit_clf'.
+[2026-12-22T15:29:15.864+0300] {subprocess.py:106} INFO - Created version '2' of model 'bank_marketing_deposit_clf'.
+[2026-12-22 15:29:18,168] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22T15:29:18.168+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] feature_fraction is set=1.0, colsample_bytree=1.0 will be ignored. Current value: feature_fraction=1.0
+[2026-12-22 15:29:18,174] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22T15:29:18.174+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_freq is set=3, subsample_freq=0 will be ignored. Current value: bagging_freq=3
+[2026-12-22 15:29:18,174] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22T15:29:18.174+0300] {subprocess.py:106} INFO - [LightGBM] [Warning] bagging_fraction is set=0.8, subsample=1.0 will be ignored. Current value: bagging_fraction=0.8
+[2026-12-22 15:29:18,174] {subprocess.py:106} INFO - [AUTOML] Best=LGBMClassifier | Holdout F1=0.4057 (vs Prod v1 F1=0.2740, delta=+0.1317) -> Registered v2 [Staging]
+[2026-12-22T15:29:18.174+0300] {subprocess.py:106} INFO - [AUTOML] Best=LGBMClassifier | Holdout F1=0.4057 (vs Prod v1 F1=0.2740, delta=+0.1317) -> Registered v2 [Staging]
+[2026-12-22 15:29:19,215] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-22T15:29:19.215+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-22T15:29:19.230+0300] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-22T15:29:19.231+0300] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=drift_retrain_dag, task_id=run_pycaret_automl_and_register, run_id=manual__2026-12-22T00:00:00+00:00, execution_date=20261222T000000, start_date=, end_date=20261222T122919
+[2026-12-22T15:29:19.241+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=run_pycaret_automl_and_register map_index=-1
+[2026-12-22T15:29:19.254+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=notify_staging_ready map_index=-1
+[2026-12-22T15:29:19.255+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: drift_retrain_dag.notify_staging_ready manual__2026-12-22T00:00:00+00:00 [scheduled]>
+[2026-12-22 15:29:19,279] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='notify_staging_ready' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:29:19.279+0300] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='mlops-student' AIRFLOW_CTX_DAG_ID='drift_retrain_dag' AIRFLOW_CTX_TASK_ID='notify_staging_ready' AIRFLOW_CTX_EXECUTION_DATE='2026-12-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-22T00:00:00+00:00'
+[2026-12-22T15:29:19.279+0300] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-22 15:29:19,280] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-22T15:29:19.280+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-22 15:29:19,281] {subprocess.py:88} INFO - Running command: ['/usr/sbin/bash', '-c', 'cd /opt/airflow/project && /opt/airflow/project/.venv/bin/python -c "import json; d=json.load(open(\'reports/automl_summary.json\')); print(\'STAGING READY:\', d[\'registered_model_name\'], \'v\'+str(d[\'registered_version\']), d[\'assigned_stage\'])"']
+[2026-12-22T15:29:19.281+0300] {subprocess.py:88} INFO - Running command: ['/usr/sbin/bash', '-c', 'cd /opt/airflow/project && /opt/airflow/project/.venv/bin/python -c "import json; d=json.load(open(\'reports/automl_summary.json\')); print(\'STAGING READY:\', d[\'registered_model_name\'], \'v\'+str(d[\'registered_version\']), d[\'assigned_stage\'])"']
+[2026-12-22 15:29:19,291] {subprocess.py:99} INFO - Output:
+[2026-12-22T15:29:19.291+0300] {subprocess.py:99} INFO - Output:
+[2026-12-22 15:29:19,326] {subprocess.py:106} INFO - STAGING READY: bank_marketing_deposit_clf v2 Staging
+[2026-12-22T15:29:19.326+0300] {subprocess.py:106} INFO - STAGING READY: bank_marketing_deposit_clf v2 Staging
+[2026-12-22 15:29:19,332] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-22T15:29:19.332+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-22T15:29:19.346+0300] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-22T15:29:19.346+0300] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=drift_retrain_dag, task_id=notify_staging_ready, run_id=manual__2026-12-22T00:00:00+00:00, execution_date=20261222T000000, start_date=, end_date=20261222T122919
+[2026-12-22T15:29:19.363+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=notify_staging_ready map_index=-1
+[2026-12-22T15:29:19.371+0300] {dagrun.py:854} INFO - Marking run <DagRun drift_retrain_dag @ 2026-12-22 00:00:00+00:00: manual__2026-12-22T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-22T15:29:19.373+0300] {dagrun.py:905} INFO - DagRun Finished: dag_id=drift_retrain_dag, execution_date=2026-12-22 00:00:00+00:00, run_id=manual__2026-12-22T00:00:00+00:00, run_start_date=2026-12-22 00:00:00+00:00, run_end_date=2026-12-22 12:29:19.373827+00:00, run_duration=44959.373827, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-21 00:00:00+00:00, data_interval_end=2026-12-22 00:00:00+00:00, dag_hash=None

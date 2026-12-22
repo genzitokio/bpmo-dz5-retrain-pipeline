@@ -1,0 +1,64 @@
+services:
+  mlflow:
+    build: .
+    container_name: dz5-mlflow
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5050
+      --backend-store-uri sqlite:////app/mlflow_store/mlflow.db
+      --default-artifact-root /app/mlruns
+    ports:
+      - "5050:5050"
+    volumes:
+      - ./mlruns:/app/mlruns
+      - ./mlflow_store:/app/mlflow_store
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:5050/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  flask-ab-router:
+    build: .
+    container_name: dz5-flask-ab
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5050
+      FLASK_HOST: 0.0.0.0
+      FLASK_PORT: "5005"
+      AB_DEFAULT_SPLIT_B: "0.30"
+    command: python -m src.app
+    ports:
+      - "5005:5005"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./mlruns:/app/mlruns
+      - ./reports:/app/reports
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    container_name: dz5-airflow
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__WEBSERVER__WEB_SERVER_PORT: "8085"
+      DZ5_PROJECT_ROOT: /opt/airflow/project
+      DZ5_ML_PYTHON: /opt/airflow/ml-venv/bin/python
+      MLFLOW_TRACKING_URI: http://mlflow:5050
+    command: >
+      bash -c "airflow db migrate && airflow standalone"
+    ports:
+      - "8085:8085"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./:/opt/airflow/project

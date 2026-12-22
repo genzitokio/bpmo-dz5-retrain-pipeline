@@ -1,0 +1,62 @@
+project:
+  name: "bpmo-dz5-retrain-pipeline"
+  dataset: "bank-marketing (OpenML 1461)"
+  target_col: "y"
+  random_state: 42
+  drop_leakage_cols:
+    - "duration"
+
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  logs_dir: "logs"
+  reports_dir: "reports"
+  figures_dir: "reports/figures"
+  ab_sqlite: "logs/ab_requests.sqlite"
+  ab_csv: "logs/ab_requests.csv"
+
+drift:
+  psi_threshold: 0.20
+  ks_alpha: 0.05
+  mean_shift_std_threshold: 0.25
+  min_drifted_features: 1
+  n_bins: 10
+  numeric_features:
+    - "age"
+    - "balance"
+    - "day"
+    - "campaign"
+    - "pdays"
+    - "previous"
+
+automl:
+  mlflow_experiment_name: "bank_marketing_automl_retrain"
+  registered_model_name: "bank_marketing_deposit_clf"
+  sort_metric: "F1"
+  cv_folds: 5
+  session_id: 42
+  include_models:
+    - "lr"
+    - "dt"
+    - "rf"
+    - "et"
+    - "gbc"
+    - "ada"
+    - "lightgbm"
+    - "xgboost"
+  min_f1_improvement: 0.01
+
+ab_test:
+  router_host: "127.0.0.1"
+  router_port: 5005
+  default_traffic_b: 0.30
+  alpha: 0.05
+  min_requests_per_variant: 200
+  require_business_gain: true
+
+business:
+  currency: "EUR"
+  revenue_per_deposit: 120.0
+  contact_cost: 15.0
+  missed_opportunity_cost: 0.0
+  decision_threshold: 0.50

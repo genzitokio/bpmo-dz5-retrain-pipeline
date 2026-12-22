@@ -1,0 +1,67 @@
+{
+  "best_algorithm": "LGBMClassifier",
+  "leaderboard_rows": 8,
+  "top3_leaderboard": [
+    {
+      "index": "lightgbm",
+      "Model": "Light Gradient Boosting Machine",
+      "Accuracy": 0.8127,
+      "AUC": 0.7362,
+      "Recall": 0.2691,
+      "Prec.": 0.5278,
+      "F1": 0.3536,
+      "Kappa": 0.2578,
+      "MCC": 0.2791,
+      "TT (Sec)": 1.278
+    },
+    {
+      "index": "ada",
+      "Model": "Ada Boost Classifier",
+      "Accuracy": 0.8187,
+      "AUC": 0.7403,
+      "Recall": 0.2547,
+      "Prec.": 0.5676,
+      "F1": 0.3497,
+      "Kappa": 0.2615,
+      "MCC": 0.2909,
+      "TT (Sec)": 0.234
+    },
+    {
+      "index": "dt",
+      "Model": "Decision Tree Classifier",
+      "Accuracy": 0.7349,
+      "AUC": 0.5959,
+      "Recall": 0.3706,
+      "Prec.": 0.3312,
+      "F1": 0.3494,
+      "Kappa": 0.1839,
+      "MCC": 0.1844,
+      "TT (Sec)": 0.636
+    }
+  ],
+  "tuned_cv_mean": {
+    "Accuracy": 0.7992,
+    "AUC": 0.7048,
+    "Recall": 0.3065,
+    "Prec.": 0.4659,
+    "F1": 0.3692,
+    "Kappa": 0.2558,
+    "MCC": 0.2641
+  },
+  "holdout_metrics_candidate": {
+    "holdout_accuracy": 0.81444,
+    "holdout_precision": 0.52294,
+    "holdout_recall": 0.3314,
+    "holdout_f1": 0.40569,
+    "holdout_roc_auc": 0.72815
+  },
+  "prod_version_compared": "1",
+  "prod_holdout_f1": 0.27397,
+  "f1_gain_vs_prod": 0.13172,
+  "staging_gate_passed": true,
+  "registered_model_name": "bank_marketing_deposit_clf",
+  "registered_version": "2",
+  "assigned_stage": "Staging",
+  "candidate_run_id": "72fe81dfbefe4363972698c02fae046a",
+  "pycaret_artifact": "models/pycaret_best_model.pkl"
+}

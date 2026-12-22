@@ -1,0 +1,149 @@
+{
+  "timestamp": "2026-12-22T12:28:06.729813+00:00",
+  "label": "drifted",
+  "reference_rows": 4500,
+  "current_rows": 4500,
+  "thresholds": {
+    "psi_threshold": 0.2,
+    "ks_alpha": 0.05,
+    "min_drifted_features": 1
+  },
+  "max_psi": 1.4552,
+  "n_drifted_features": 6,
+  "drifted_features": [
+    "day",
+    "campaign",
+    "pdays",
+    "previous",
+    "contact",
+    "poutcome"
+  ],
+  "drift_detected": true,
+  "action": "trigger_retraining",
+  "target_shift": {
+    "ref_positive_rate": 0.09089,
+    "cur_positive_rate": 0.19156,
+    "abs_diff": 0.10067,
+    "relative_change_pct": 110.76
+  },
+  "numeric_features": {
+    "age": {
+      "psi": 0.0279,
+      "ks_stat": 0.0569,
+      "ks_pvalue": 9.40688921293175e-07,
+      "ref_mean": 40.8613,
+      "cur_mean": 41.8791,
+      "mean_diff": 1.0178,
+      "mean_shift_std": 0.101,
+      "ref_median": 40.0,
+      "cur_median": 39.0,
+      "median_diff": -1.0,
+      "ks_significant": true,
+      "drifted_psi": false
+    },
+    "balance": {
+      "psi": 0.1255,
+      "ks_stat": 0.1507,
+      "ks_pvalue": 5.923463240073903e-45,
+      "ref_mean": 1221.9011,
+      "cur_mean": 1815.09,
+      "mean_diff": 593.1889,
+      "mean_shift_std": 0.2265,
+      "ref_median": 384.0,
+      "cur_median": 707.0,
+      "median_diff": 323.0,
+      "ks_significant": true,
+      "drifted_psi": false
+    },
+    "day": {
+      "psi": 0.3351,
+      "ks_stat": 0.1833,
+      "ks_pvalue": 1.7717640736002103e-66,
+      "ref_mean": 15.366,
+      "cur_mean": 16.114,
+      "mean_diff": 0.748,
+      "mean_shift_std": 0.0905,
+      "ref_median": 14.0,
+      "cur_median": 17.0,
+      "median_diff": 3.0,
+      "ks_significant": true,
+      "drifted_psi": true
+    },
+    "campaign": {
+      "psi": 0.2228,
+      "ks_stat": 0.1771,
+      "ks_pvalue": 4.779822455154603e-62,
+      "ref_mean": 3.0869,
+      "cur_mean": 1.9838,
+      "mean_diff": -1.1031,
+      "mean_shift_std": 0.3275,
+      "ref_median": 2.0,
+      "cur_median": 1.0,
+      "median_diff": -1.0,
+      "ks_significant": true,
+      "drifted_psi": true
+    },
+    "pdays": {
+      "psi": 0.3687,
+      "ks_stat": 0.2509,
+      "ks_pvalue": 9.451852811476355e-125,
+      "ref_mean": 27.1829,
+      "cur_mean": 71.1984,
+      "mean_diff": 44.0156,
+      "mean_shift_std": 0.4884,
+      "ref_median": -1.0,
+      "cur_median": -1.0,
+      "median_diff": 0.0,
+      "ks_significant": true,
+      "drifted_psi": true
+    },
+    "previous": {
+      "psi": 0.3826,
+      "ks_stat": 0.2504,
+      "ks_pvalue": 2.6326818554029527e-124,
+      "ref_mean": 0.3447,
+      "cur_mean": 1.1207,
+      "mean_diff": 0.776,
+      "mean_shift_std": 0.5482,
+      "ref_median": 0.0,
+      "cur_median": 0.0,
+      "median_diff": 0.0,
+      "ks_significant": true,
+      "drifted_psi": true
+    }
+  },
+  "categorical_features": {
+    "job": {
+      "psi": 0.1005,
+      "drifted_psi": false
+    },
+    "marital": {
+      "psi": 0.0105,
+      "drifted_psi": false
+    },
+    "education": {
+      "psi": 0.0222,
+      "drifted_psi": false
+    },
+    "default": {
+      "psi": 0.0022,
+      "drifted_psi": false
+    },
+    "housing": {
+      "psi": 0.0353,
+      "drifted_psi": false
+    },
+    "loan": {
+      "psi": 0.004,
+      "drifted_psi": false
+    },
+    "contact": {
+      "psi": 1.4552,
+      "drifted_psi": true
+    },
+    "poutcome": {
+      "psi": 0.3825,
+      "drifted_psi": true
+    }
+  }
+}

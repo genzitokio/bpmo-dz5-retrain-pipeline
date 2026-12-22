@@ -1,0 +1,9 @@
+,Model,Accuracy,AUC,Recall,Prec.,F1,Kappa,MCC,TT (Sec)
+lightgbm,Light Gradient Boosting Machine,0.8127,0.7362,0.2691,0.5278,0.3536,0.2578,0.2791,1.278
+ada,Ada Boost Classifier,0.8187,0.7403,0.2547,0.5676,0.3497,0.2615,0.2909,0.234
+dt,Decision Tree Classifier,0.7349,0.5959,0.3706,0.3312,0.3494,0.1839,0.1844,0.636
+gbc,Gradient Boosting Classifier,0.8214,0.7587,0.2506,0.5837,0.3493,0.2646,0.2971,0.202
+xgboost,Extreme Gradient Boosting,0.8008,0.7177,0.2672,0.4754,0.3387,0.2325,0.2475,0.43
+rf,Random Forest Classifier,0.8226,0.7437,0.2237,0.6029,0.3253,0.2473,0.2883,0.828
+lr,Logistic Regression,0.8302,0.721,0.2091,0.6906,0.3206,0.2539,0.3141,0.494
+et,Extra Trees Classifier,0.8048,0.6861,0.2341,0.483,0.314,0.2162,0.2361,0.732
